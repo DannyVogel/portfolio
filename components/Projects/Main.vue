@@ -2,7 +2,7 @@
 const projects = [
   {
     title: "The Monolith",
-    link: "https://the-monolith.onrender.com/",
+    link: "https://monolith.danny-v.me/",
     description: "projectsList.theMonolith.description",
     logo: "/img/the_monolith_logo.svg",
     techStack: {
@@ -25,7 +25,7 @@ const projects = [
   },
   {
     title: "gameState",
-    link: "https://game-state.netlify.app",
+    link: "https://gamestate.danny-v.me",
     description: "projectsList.gameState.description",
     logo: "/img/gameState.png",
     techStack: {
