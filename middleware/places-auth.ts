@@ -1,5 +1,9 @@
 export default defineNuxtRouteMiddleware(async (to) => {
-  const authCookie = useCookie('places-auth', { maxAge: 60 * 60 * 24 * 7 })
+  const authCookie = useCookie('places-auth', {
+    maxAge: 60 * 60 * 24 * 7,
+    sameSite: 'strict',
+    secure: !import.meta.dev,
+  })
 
   if (authCookie.value) {
     try {

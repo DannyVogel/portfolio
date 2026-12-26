@@ -7,8 +7,8 @@ definePageMeta({
 })
 
 const toast = useToast()
-const { isConfigured, fetchPlaces, deletePlace } = usePlacesApi()
-const { data, status, refresh } = await fetchPlaces()
+const { fetchPlaces, deletePlace } = usePlacesApi()
+const { data, status, error: loadError, refresh } = await fetchPlaces()
 const mapRef = ref<{ resetZoom: () => void; focusVenue: (name: string) => void } | null>(null)
 const showCheckinForm = ref(false)
 const showDeleteConfirm = ref(false)
@@ -65,7 +65,7 @@ async function confirmDelete() {
         <UButton
           icon="i-ph-plus"
           color="primary"
-          :disabled="!isConfigured"
+          :disabled="!data"
           @click="showCheckinForm = true"
         >
           Check In
@@ -106,9 +106,9 @@ async function confirmDelete() {
       />
     </div>
 
-    <div v-else-if="!isConfigured" class="text-center py-8">
+    <div v-else-if="loadError?.statusCode === 503" class="text-center py-8">
       <p class="text-gray-400">Places API not configured</p>
-      <p class="text-sm text-gray-500 mt-2">Set NUXT_PUBLIC_PLACES_API_URL and NUXT_PUBLIC_PLACES_API_KEY at build time.</p>
+      <p class="text-sm text-gray-500 mt-2">Set NUXT_PLACES_API_URL and NUXT_PLACES_API_KEY.</p>
     </div>
 
     <div v-else class="text-center py-8">

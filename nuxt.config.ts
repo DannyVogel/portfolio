@@ -6,10 +6,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     placesPassword: '',
     loggerApiKey: '',
-    public: {
-      placesApiUrl: '',
-      placesApiKey: '',
-    },
+    // Server-only: anything under `public` ends up in the page's source.
+    placesApiUrl: '',
+    placesApiKey: '',
   },
   modules: [
     "@nuxt/ui",
